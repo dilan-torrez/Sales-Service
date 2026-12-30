@@ -1,111 +1,82 @@
-import { Type } from 'class-transformer';
 import {
-  ArrayMinSize,
-  IsArray,
-  IsDateString,
   IsInt,
-  IsNotEmpty,
-  IsNumberString,
   IsOptional,
-  IsPositive,
   IsString,
+  IsUUID,
   MaxLength,
-  ValidateNested,
 } from 'class-validator';
 
-export class SaleProductDto {
+export class CreateSaleDto {
   @IsInt()
-  @IsPositive()
   productId: number;
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(150)
-  name: string;
-
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(20)
-  code: string;
-
-  @IsNumberString()
-  price: string;
+  @IsInt()
+  currencyTypeId: number;
 
   @IsInt()
-  @IsPositive()
-  amount: number;
-}
+  paymentTypeId: number;
 
-export class saleVoucherDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(150)
-  customer: string;
+  @IsOptional()
+  @IsInt()
+  unitInstitutionId?: number;
+
+  @IsOptional()
+  @IsInt()
+  financialEntityId?: number;
 
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(20)
-  identityCardCustomer: string;
+  @MaxLength(30)
+  personNup: string;
+
+  @IsInt()
+  personId: number;
+
+  @IsUUID()
+  personUuid: string;
+
+  @IsString()
+  @MaxLength(255)
+  personFullName: string;
 
   @IsOptional()
   @IsString()
-  @MaxLength(255)
-  paymentLocation: string;
+  @MaxLength(100)
+  personPhone?: string;
+
+  @IsString()
+  @MaxLength(20)
+  personIdentityCard: string;
 
   @IsOptional()
   @IsString()
   @MaxLength(50)
-  receiptNumber?: string;
+  personAccountNumber?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  accountNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  bankReceiptNumber?: string;
+
   @IsString()
   @MaxLength(255)
-  description?: string;
+  clientName: string;
 
   @IsOptional()
-  @IsDateString()
-  depositDate: string;
-}
-
-export class CreateSaleDto {
-  @IsInt()
-  @IsPositive()
-  personId: number;
-
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  fullName: string;
-
-  @IsString()
-  @IsNotEmpty()
   @MaxLength(20)
-  identityCard: string;
+  clientIdentityCard?: string;
 
-  @IsInt()
-  @IsPositive()
-  nup: number;
-
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
+  pathFile?: string;
+
+  @IsOptional()
+  @IsString()
   @MaxLength(100)
-  receptionist: string;
-
-  @IsInt()
-  @IsPositive()
-  parameterId: number;
-
-  @IsInt()
-  @IsPositive()
-  paymentTypeId: number;
-
-  @IsArray()
-  @ArrayMinSize(1)
-  @ValidateNested({ each: true })
-  @Type(() => SaleProductDto)
-  saleProducts: SaleProductDto[];
-
-  @ValidateNested()
-  @Type(() => saleVoucherDto)
-  voucher: saleVoucherDto;
+  createdBy?: string;
 }

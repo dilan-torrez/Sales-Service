@@ -1,35 +1,24 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Product } from '../products/entities/product.entity';
+import { CurrencyType } from '../currency_types/entities/currency-type.entity';
+import { PaymentType } from '../payment_types/entities/payment-type.entity';
+import { UnitInstitution } from '../unit_institutions/entities/unit-institution.entity';
+import { Sale } from './entities/sale.entity';
+import { SalesMessagesController } from './sales.controller';
 import { SalesService } from './sales.service';
-import { SalesController } from './sales.controller';
-import {
-  Group,
-  Parameter,
-  PaymentType,
-  Product,
-  QrPaymentSale,
-  Sale,
-  SaleProductFileNumber,
-  SaleProduct,
-  Voucher,
-} from './entities';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([
       Sale,
-      SaleProduct,
-      SaleProductFileNumber,
       Product,
-      Parameter,
-      Group,
+      CurrencyType,
       PaymentType,
-      Voucher,
-      QrPaymentSale,
+      UnitInstitution,
     ]),
   ],
-  controllers: [SalesController],
+  controllers: [SalesMessagesController],
   providers: [SalesService],
-  exports: [SalesService],
 })
 export class SalesModule {}
