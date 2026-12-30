@@ -23,20 +23,37 @@ export class NatsService {
     return firstValueFrom(
       this.client.send(service, data).pipe(
         map((response) => {
+          const isObject =
+            response !== null &&
+            typeof response === 'object' &&
+            !Array.isArray(response);
+          const serviceStatus =
+            isObject && typeof response.serviceStatus === 'boolean'
+              ? response.serviceStatus
+              : true;
+          const data =
+            isObject && Object.prototype.hasOwnProperty.call(response, 'data')
+              ? response.data
+              : response;
+
           return {
-            serviceStatus:
-              response !== null &&
-              typeof response === 'object' &&
-              typeof response.serviceStatus === 'boolean'
-                ? response.serviceStatus
-                : true,
-            data:
-              response !== null &&
-              typeof response === 'object' &&
-              !Array.isArray(response) &&
-              Object.prototype.hasOwnProperty.call(response, 'data')
-                ? response.data
-                : response,
+            serviceStatus,
+            data,
+            message:
+              isObject && typeof response.message === 'string'
+                ? response.message
+                : isObject && typeof response.mensaje === 'string'
+                  ? response.mensaje
+                  : null,
+            errorCode:
+              isObject &&
+              (typeof response.statusCode === 'string' ||
+                typeof response.statusCode === 'number')
+                ? String(response.statusCode)
+                : isObject && typeof response.errorCode === 'string'
+                  ? response.errorCode
+                  : null,
+            raw: response,
           };
         }),
         catchError((error) => {
@@ -47,6 +64,9 @@ export class NatsService {
           return of({
             serviceStatus: false,
             data: null,
+            message: error.message,
+            errorCode: 'NATS_REQUEST_FAILED',
+            raw: null,
           });
         }),
       ),
