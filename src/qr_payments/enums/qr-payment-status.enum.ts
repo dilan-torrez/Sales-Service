@@ -1,0 +1,7 @@
+export enum QrPaymentStatus {
+  PENDIENTE = 'PENDIENTE',
+  PAGADO = 'PAGADO',
+  RECHAZADO = 'RECHAZADO',
+  EXPIRADO = 'EXPIRADO',
+  ERROR = 'ERROR',
+}
